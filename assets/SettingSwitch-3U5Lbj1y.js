@@ -1,0 +1,1 @@
+import{i as e}from"./ModalSurface-ry0Ty3w8.js";var t=e();function n({id:e,checked:n,disabled:r=!1,onChange:i,label:a}){return(0,t.jsx)(`button`,{id:e,type:`button`,role:`switch`,"aria-checked":n,"aria-label":a,disabled:r,onClick:()=>i(!n),className:`setting-switch disabled:opacity-45`,children:(0,t.jsx)(`span`,{})})}export{n as t};

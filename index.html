@@ -3,6 +3,22 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var raw = localStorage.getItem('jingkan_tv_channels_v1');
+        var stored = raw ? JSON.parse(raw) : null;
+        var theme = stored && !Array.isArray(stored) && stored.preferences && stored.preferences.theme;
+        if (!theme) {
+          var legacy = localStorage.getItem('jingkan_tv_prefs_v1');
+          theme = legacy ? JSON.parse(legacy).theme : null;
+        }
+        var dark = theme === 'dark' || !theme || (theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.content = theme === 'light' ? 'light' : theme === 'dark' ? 'dark' : 'light dark';
+      } catch (e) {}
+    </script>
     <title>静看 TV · IPTV 播放器</title>
     <meta
       name="description"
@@ -16,8 +32,10 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/jingkan-releases/assets/mark-CgfNzYys.svg" />
-    <script type="module" crossorigin src="/jingkan-releases/assets/index-CV7AFmej.js"></script>
-    <link rel="stylesheet" crossorigin href="/jingkan-releases/assets/index-c0Q5sLHr.css">
+    <script type="module" crossorigin src="/jingkan-releases/assets/index-D1gFvpK7.js"></script>
+    <link rel="modulepreload" crossorigin href="/jingkan-releases/assets/ModalSurface-ry0Ty3w8.js">
+    <link rel="stylesheet" crossorigin href="/jingkan-releases/assets/ModalSurface-CN5qrHCb.css">
+    <link rel="stylesheet" crossorigin href="/jingkan-releases/assets/index-CN1pVjc7.css">
   </head>
   <body class="bg-canvas text-foreground antialiased selection:bg-accent/25">
     <div id="root"></div>
